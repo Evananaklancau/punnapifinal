@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punn Downloader | TikTok</title>
+    <style>
+        :root {
+            --neon-green: #00ff41;
+            --dark-bg: #0d0d0d;
+            --glow: 0 0 10px rgba(0, 255, 65, 0.5);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--neon-green);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: rgba(0, 0, 0, 0.95);
+            border: 2px solid var(--neon-green);
+            box-shadow: var(--glow);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        h2 {
+            border-bottom: 2px solid var(--neon-green);
+            padding-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .input-group {
+            margin: 25px 0;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--neon-green);
+            color: white;
+            font-family: inherit;
+            box-sizing: border-box;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        input:focus {
+            box-shadow: var(--glow);
+        }
+
+        .btn {
+            background: var(--neon-green);
+            color: black;
+            border: none;
+            padding: 12px 25px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-family: inherit;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            box-shadow: 0 0 20px white;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--neon-green);
+            min-height: 50px;
+            word-wrap: break-word;
+        }
+
+        .loading {
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.7rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>TikTok DL ⚡</h2>
+        <p style="font-size: 0.8rem;">[ SYSTEM READY TO SCRAPE ]</p>
+
+        <div class="input-group">
+            <input type="text" id="tiktokUrl" placeholder="Paste link TikTok di sini...">
+            <button class="btn" onclick="startDownload()">Execute Download</button>
+        </div>
+
+        <div id="result">
+            <p>> Waiting for input...</p>
+        </div>
+
+        <div class="footer">
+            PunnOwner Cloud System v1.0.0
+        </div>
+    </div>
+
+    <script>
+        async function startDownload() {
+            const url = document.getElementById('tiktokUrl').value;
+            const resDiv = document.getElementById('result');
+
+            if (!url) {
+                resDiv.innerHTML = "<p style='color: red;'>! Error: Masukin link dulu Bos.</p>";
+                return;
+            }
+
+            resDiv.innerHTML = "<p class='loading'>> Bypassing security... Mengambil data...</p>";
+
+            try {
+                // Menuju endpoint API yang kita buat di index.js
+                const response = await fetch(`/api/tiktok?url=${encodeURIComponent(url)}`);
+                const data = await response.json();
+
+                if (data.data && data.data.video) {
+                    resDiv.innerHTML = `
+                        <p style="color: white;">>> Video Found!</p>
+                        <p style="font-size: 0.8rem; color: #888;">${data.data.title || 'TikTok Video'}</p>
+                        <a href="${data.data.video}" target="_blank">
+                            <button class="btn" style="background: white; color: black; margin-top: 10px;">Download MP4 (No WM)</button>
+                        </a>
+                    `;
+                } else {
+                    resDiv.innerHTML = "<p style='color: red;'>! Error: Data tidak ditemukan. Cek link lagi.</p>";
+                }
+            } catch (error) {
+                resDiv.innerHTML = "<p style='color: red;'>! Error: Server tidak merespon.</p>";
+            }
+        }
+    </script>
+</body>
+</html>
